@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ритм - тренировки</title>
+<meta name="claude:search" content="Ритм - одностраничный каталог домашних, уличных и зальных тренировок на русском языке. Можно подобрать тренировку по времени, месту, инвентарю и цели, искать, фильтровать по типу и уровню, сортировать, добавлять в избранное и проходить тренировку с анимированным таймером. Светлый интерфейс со стеклянными панелями и яркими градиентными карточками, похож на фитнес-приложение.">
+<meta name="description" content="Короткие тренировки с подробными инструкциями и таймером. Подбор по времени, месту, инвентарю и цели.">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+<a class="skip" href="#catalog">Перейти к тренировкам</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-pulse" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11"/><path d="m21 21-1-1"/><path d="m3 3 1 1"/><path d="m18 22 4-4"/><path d="m2 6 4-4"/><path d="m3 10 7-7"/><path d="m14 21 7-7"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol>
+  <symbol id="i-feet" viewBox="0 0 24 24"><path d="M4 16v-2.4C4 11.5 3 10.5 3 8c0-2.7 1.5-6 4.5-6C9.4 2 10 3.8 10 5.5c0 3.1-2 5.7-2 8.7V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.4c0-2.1 1-3.1 1-5.6 0-2.7-1.5-6-4.5-6C14.6 6 14 7.8 14 9.5c0 3.1 2 5.7 2 8.7V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M9.9 15.5a2 2 0 0 0-1.4-1.4l-6.1-1.6a.5.5 0 0 1 0-1l6.1-1.6a2 2 0 0 0 1.4-1.4l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0Z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.4-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24"><path d="M5 5.2v13.6a.8.8 0 0 0 1.2.7l10.3-6.8a.8.8 0 0 0 0-1.4L6.2 4.5a.8.8 0 0 0-1.2.7Z"/><rect x="18" y="4.5" width="2.4" height="15" rx="1.2"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24"><path d="M19 5.2v13.6a.8.8 0 0 1-1.2.7L7.5 12.7a.8.8 0 0 1 0-1.4l10.3-6.8a.8.8 0 0 1 1.2.7Z"/><rect x="3.6" y="4.5" width="2.4" height="15" rx="1.2"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+  <symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5Z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.7V17c0 .6-.5 1-1 1.2-1.2.5-2 2-2 3.8"/><path d="M14 14.7V17c0 .6.5 1 1 1.2 1.2.5 2 2 2 3.8"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.8 9.8 0 0 0-6.7 2.7L3 8"/><path d="M3 3v5h5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Ритм, в начало страницы">
+      <span class="logo" aria-hidden="true"><img alt="" data-img="logo"><svg class="ic"><use href="#i-pulse"/></svg></span>
+      <span>Ритм</span>
+    </a>
+    <nav class="tabs" aria-label="Разделы">
+      <span class="tabs-thumb" aria-hidden="true"></span>
+      <button type="button" class="tab" data-mode="all" aria-pressed="true"><span>Все тренировки</span></button>
+      <button type="button" class="tab" data-mode="match" aria-pressed="false"><span>Подбор</span></button>
+      <button type="button" class="tab" data-mode="fav" aria-pressed="false"><span>Избранное</span><span class="count" id="fav-count" hidden></span></button>
+    </nav>
+    <button type="button" class="btn btn-grad btn-s" id="wod-btn"><svg class="ic"><use href="#i-spark"/></svg><span>Тренировка дня</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="glow-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <section class="intro wrap">
+    <div class="intro-text">
+      <h1 class="e1">Тренируйтесь в своём <span class="grad">ритме.</span></h1>
+      <p class="e2">Короткие тренировки с понятными инструкциями и таймером. Дома, в зале и на улице.</p>
+    </div>
+    <div class="today glass e3" id="today" aria-label="Ваш прогресс за сегодня">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff375f"/><stop offset="1" stop-color="#ff9f0a"/></linearGradient></defs>
+        <circle class="ring-track" cx="60" cy="60" r="50"/>
+        <circle class="ring-fill" cx="60" cy="60" r="50" pathLength="100"/>
+      </svg>
+      <div class="today-num"><b id="today-min">0</b><span>мин</span></div>
+      <div class="today-text">
+        <p class="today-h">Сегодня</p>
+        <p class="today-goal" id="today-goal">Цель на день: 30 минут</p>
+        <div class="week" id="week" aria-label="Активные дни на этой неделе"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout wrap">
+    <aside class="matcher glass e4" id="matcher" aria-labelledby="matcher-title">
+      <button type="button" class="matcher-toggle" id="matcher-toggle" aria-expanded="false" aria-controls="matcher-form">
+        <span class="matcher-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+        <span class="matcher-toggle-text"><b>Подобрать тренировку</b><span>Время, место, инвентарь и цель</span></span>
+        <svg class="ic chev" aria-hidden="true"><use href="#i-chev"/></svg>
+      </button>
+      <div class="matcher-head">
+        <h2 id="matcher-title"><span class="matcher-ic" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>Подберём тренировку</h2>
+        <p>Четыре вопроса, и покажем лучшее.</p>
+      </div>
+      <form class="matcher-form" id="matcher-form">
+        <fieldset class="field">
+          <legend>Сколько есть времени?</legend>
+          <div class="seg seg-4">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <label><input type="radio" name="time" value="10"><span>10 мин</span></label>
+            <label><input type="radio" name="time" value="20" checked><span>20 мин</span></label>
+            <label><input type="radio" name="time" value="30"><span>30 мин</span></label>
+            <label><input type="radio" name="time" value="45"><span>45+</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Где будете заниматься?</legend>
+          <div class="seg seg-3">
+            <span class="seg-thumb" aria-hidden="true"></span>
+            <label><input type="radio" name="place" value="home" checked><span>Дома</span></label>
+            <label><input type="radio" name="place" value="gym"><span>В зале</span></label>
+            <label><input type="radio" name="place" value="outdoor"><span>На улице</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="field" id="equip-field">
+          <legend>Что есть под рукой?</legend>
+          <div class="chips chips-3" id="equip-chips"></div>
+          <p class="hint" id="equip-hint">Ничего не выбрано: только без инвентаря.</p>
+        </fieldset>
+        <fieldset class="field">
+          <legend>Какая цель?</legend>
+          <div class="chips chips-2" id="goal-chips"></div>
+        </fieldset>
+        <div class="matcher-cta"><button type="submit" class="btn btn-grad btn-wide"><svg class="ic"><use href="#i-spark"/></svg>Подобрать тренировки</button></div>
+      </form>
+    </aside>
+
+    <section class="catalog" id="catalog" aria-labelledby="list-title">
+      <div class="cat-head e5">
+        <h2 id="list-title">Все тренировки</h2>
+        <label class="select">
+          <span class="sr-only">Сортировка</span>
+          <select id="sort">
+            <option value="match" hidden>По совпадению</option>
+            <option value="pop" selected>Сначала популярные</option>
+            <option value="short">Сначала короткие</option>
+            <option value="long">Сначала длинные</option>
+            <option value="kcal">Больше калорий</option>
+            <option value="easy">Сначала простые</option>
+          </select>
+          <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+        </label>
+      </div>
+      <div class="toolbar e5">
+        <label class="search">
+          <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+          <span class="sr-only">Поиск тренировок</span>
+          <input type="search" id="q" placeholder="Планка, растяжка, бег…" autocomplete="off" enterkeyhint="search">
+          <button type="button" class="search-clear" id="q-clear" aria-label="Очистить поиск" hidden><svg class="ic"><use href="#i-x"/></svg></button>
+        </label>
+        <label class="select">
+          <span class="sr-only">Уровень</span>
+          <select id="level">
+            <option value="all">Любой уровень</option>
+            <option value="1">Новичок</option>
+            <option value="2">Средний</option>
+            <option value="3">Продвинутый</option>
+          </select>
+          <svg class="ic" aria-hidden="true"><use href="#i-chev"/></svg>
+        </label>
+      </div>
+      <div class="types e5" id="types" role="group" aria-label="Тип тренировки">
+        <span class="types-thumb" aria-hidden="true"></span>
+      </div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <span class="empty-ic" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+        <h3 id="empty-title">Ничего не нашлось</h3>
+        <p id="empty-text">Попробуйте убрать часть фильтров или выбрать больше времени.</p>
+        <button type="button" class="btn btn-dark" id="empty-reset">Сбросить фильтры</button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Ритм</b>, учебный проект: каталог тренировок с инструкциями и таймером. Сделали бэкенд-разработчик и фронтенд-разработчик.</p>
+    <p>Если есть боли, травмы или хронические болезни, перед тренировками посоветуйтесь с врачом. © 2026</p>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sh-title">
+  <div class="sheet-panel" id="sheet-panel">
+    <div class="sheet-cover" id="sh-cover">
+      <span class="cover-glow" aria-hidden="true"></span>
+      <span class="cover-art" id="sh-art" aria-hidden="true"></span>
+      <button type="button" class="round-btn sheet-close" id="sh-close" aria-label="Закрыть"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="sheet-title">
+        <span class="badge" id="sh-type"></span>
+        <h2 id="sh-title"></h2>
+      </div>
+    </div>
+    <div class="sheet-body" id="sh-body">
+      <div class="facts" id="sh-facts"></div>
+      <p class="sheet-desc" id="sh-desc"></p>
+      <div class="plan" id="sh-plan"></div>
+      <div id="sh-steps"></div>
+    </div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-soft" id="sh-fav" aria-pressed="false"><svg class="ic"><use href="#i-heart"/></svg><span>В избранное</span></button>
+      <button type="button" class="btn btn-grad" id="sh-start"><svg class="ic ic-fill"><use href="#i-play"/></svg>Начать тренировку</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="player" id="player" aria-labelledby="pl-name">
+  <div class="pl-bg" aria-hidden="true"></div>
+  <header class="pl-top">
+    <div>
+      <p class="pl-wt" id="pl-wt"></p>
+      <p class="pl-round" id="pl-round"></p>
+    </div>
+    <div class="pl-top-btns">
+      <button type="button" class="round-btn" id="pl-mute" aria-pressed="false" aria-label="Выключить звук"><svg class="ic"><use href="#i-vol"/></svg></button>
+      <button type="button" class="round-btn" id="pl-close" aria-label="Завершить тренировку"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+  <div class="pl-main">
+    <div class="pl-ring">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="pl-track" cx="120" cy="120" r="108"/>
+        <circle class="pl-fill" id="pl-fill" cx="120" cy="120" r="108" pathLength="1000"/>
+      </svg>
+      <div class="pl-ring-in">
+        <p class="pl-time" id="pl-time">0:00</p>
+        <p class="pl-phase" id="pl-phase"></p>
+      </div>
+    </div>
+    <div class="pl-info" aria-live="polite">
+      <p class="pl-kind" id="pl-kind"></p>
+      <h2 class="pl-name" id="pl-name"></h2>
+      <p class="pl-how" id="pl-how"></p>
+      <p class="pl-tip" id="pl-tip"></p>
+    </div>
+  </div>
+  <div class="pl-bottom">
+    <p class="pl-next" id="pl-next"></p>
+    <div class="pl-bar"><span id="pl-bar"></span></div>
+    <div class="pl-controls">
+      <button type="button" class="round-btn" id="pl-prev" aria-label="Предыдущее упражнение"><svg class="ic ic-fill"><use href="#i-prev"/></svg></button>
+      <button type="button" class="round-btn pl-play" id="pl-play" aria-label="Пауза"><svg class="ic ic-fill"><use href="#i-pause"/></svg></button>
+      <button type="button" class="round-btn" id="pl-next-btn" aria-label="Следующее упражнение"><svg class="ic ic-fill"><use href="#i-next"/></svg></button>
+    </div>
+  </div>
+  <div class="pl-count" id="pl-count" aria-hidden="true"></div>
+  <div class="pl-done" id="pl-done" hidden>
+    <span class="pl-done-ic" aria-hidden="true"><svg class="ic"><use href="#i-trophy"/></svg></span>
+    <h2 id="pl-done-title">Тренировка завершена</h2>
+    <p class="pl-done-sub" id="pl-done-sub"></p>
+    <div class="pl-stats" id="pl-stats"></div>
+    <div class="pl-done-btns">
+      <button type="button" class="btn btn-light" id="pl-again"><svg class="ic"><use href="#i-redo"/></svg>Ещё раз</button>
+      <button type="button" class="btn btn-white" id="pl-finish">Готово</button>
+    </div>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
